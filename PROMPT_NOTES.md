@@ -32,8 +32,38 @@ Hand back a working Next.js page with Tailwind CSS that I can run locally and op
   Swap in a real image at the same path (or change `src` in `app/page.jsx`).
 - Tech copy and reviews: the JSON has no data for them, so they show "coming soon" placeholders.
 
-## Speed budget check request
+## Slow 4G check on a 375 px phone, against the speed budget
+
+Every run used the production build (`next build && next start`) on a 375 × 812 px phone screen at 3× pixel density with a 4× CPU slowdown. That is the screen size from `Web Platform Slow 4G Mobile Check Profile.yaml`. Results are in `TRACE-NOTES.md`.
+
+### 1. Slow 4G trace
+
+> yes, run it on the production build with Slow 4G. 150 ms round trip, 1638 Kbps. Also list each elements that moves the size grid, how many px it moves and when it moves.
+
+Result: no element moved the size grid. It stayed at 452 px from before first paint to fully loaded (0 px of movement), held by the 300 px photo box and the system fonts.
+
+### 2. Was it checked against the speed budget?
+
+> Did we check the trace for slow 4g connection against the speed budget, on 375 px phone?
+
+Answer: only partly. The trace ran on the 375 px screen with Slow 4G, but only the grid movement had been measured. The Lighthouse score and the button sizes had not.
+
+### 3. Lighthouse speed budget check
 
 > yes, run Lighthouse with the profile settings. Do this: load the page on slow 4G connection, record a performance trace and report each number in the speed-budget.json as pass or fail, along with anything that moves the size grid
 
-Results are in `TRACE-NOTES.md`. All three `speed-budget.json` values pass (score 99, 0 px grid movement, 64 px buttons). The launch check still fails because the page has none of the five watched `data-testid` elements.
+Result: Lighthouse 13.6.0, mobile, with the profile's `lighthouse_settings` (simulated Slow 4G: 150 ms round trip, 1638.4 Kbps, 4× CPU, 375 × 812 at 3×).
+
+| `speed-budget.json` key | Required | Measured | Result |
+|---|---|---|---|
+| `performance_score_min` | ≥ 90 | 99 | Pass |
+| `size_grid_shift_px_max` | ≤ 0 px | 0 px | Pass |
+| `size_button_min_px` | ≥ 44 px | 64 px (all 26 buttons are 109 × 64) | Pass |
+
+The launch check still failed at this point because the page had none of the five watched `data-testid` elements.
+
+### 4. Re-check after adding the test IDs
+
+> rebuild and run Lighthouse again with the profile settings.
+
+Result: after the five `data-testid` names were added, Lighthouse scored 99 and then 100 on the 375 px screen. All three budget values still pass, the grid still moves 0 px, and all five watched elements are found.
