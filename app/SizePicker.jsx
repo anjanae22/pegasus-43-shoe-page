@@ -14,7 +14,7 @@ export default function SizePicker({ sizes }) {
 
       {/* 3 equal columns across the 343 px content width. Every button has the
           same fixed height, so sold-out or low-stock sizes never shift others. */}
-      <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="size-heading">
+      <div data-testid="size-grid" className="grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="size-heading">
         {sizes.map((size) => {
           const soldOut = size.stock_status === "sold_out";
           const lowStock = size.stock_status === "low_stock";
@@ -24,6 +24,7 @@ export default function SizePicker({ sizes }) {
             <button
               key={size.sku}
               type="button"
+              data-testid={soldOut ? "size-button-sold-out" : "size-button"}
               role="radio"
               aria-checked={isSelected}
               disabled={soldOut}

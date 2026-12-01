@@ -15,6 +15,7 @@ export default function Page() {
       {/* 1. Product photo: fixed 300 px tall box, so nothing below moves while it loads */}
       <div className="relative h-[300px] w-full bg-gray-100">
         <img
+          data-testid="main-photo"
           src="/pegasus-43.svg"
           alt={`${product_name} in ${colorway}`}
           width={375}
@@ -28,7 +29,7 @@ export default function Page() {
         <section className="pt-4">
           <h1 className="text-xl leading-7 font-semibold">{product_name}</h1>
           <p className="text-sm text-gray-500">{colorway}</p>
-          <p className="mt-1 text-base font-bold">{formatPrice(price)}</p>
+          <p data-testid="price" className="mt-1 text-base font-bold">{formatPrice(price)}</p>
         </section>
 
         {/* 3. Size buttons */}
