@@ -31,3 +31,9 @@ Hand back a working Next.js page with Tailwind CSS that I can run locally and op
 - Photo: no product photo exists in the folder, so `public/pegasus-43.svg` is a placeholder.
   Swap in a real image at the same path (or change `src` in `app/page.jsx`).
 - Tech copy and reviews: the JSON has no data for them, so they show "coming soon" placeholders.
+
+## Speed budget check request
+
+> yes, run Lighthouse with the profile settings. Do this: load the page on slow 4G connection, record a performance trace and report each number in the speed-budget.json as pass or fail, along with anything that moves the size grid
+
+Results are in `TRACE-NOTES.md`. All three `speed-budget.json` values pass (score 99, 0 px grid movement, 64 px buttons). The launch check still fails because the page has none of the five watched `data-testid` elements.
