@@ -71,10 +71,52 @@ Other results:
   - First layout: 111 ms at 1.27 s.
   - React and Next.js runtime chunk (72 KB), including hydration: 250 ms at 2.01 s. Until it finishes, the size buttons can't respond to taps.
 
-### Still failing the launch check
+### Watched elements at the time of this check
 
-- **Missing watched elements:** the page renders 0 of the 5 watched `data-testid` elements: `size-grid`, `size-button`, `size-button-sold-out`, `main-photo` and `price`. The profile fails the launch check when any one is missing, even though all three budget values pass.
+- **Missing watched elements:** the page rendered 0 of the 5 watched `data-testid` elements. The profile fails the launch check when any one is missing, even though all three budget values passed. This is fixed below.
 - **Live page not checked:** these results are from the production build running locally, not the live Vercel page the check reads.
+
+## Re-check after adding the test IDs
+
+The five `data-testid` names were taken exactly as written in the profile's `watched_elements` section and added to the page:
+
+| `data-testid` | Element | Count on the page |
+|---|---|---|
+| `size-grid` | The grid wrapper `div` (`app/SizePicker.jsx`) | 1 |
+| `size-button` | Every enabled size button | 22 |
+| `size-button-sold-out` | Every sold-out button (M 3.5, M 10, M 15.5, M 16) | 4 |
+| `main-photo` | The photo `img` (`app/page.jsx`) | 1 |
+| `price` | The `$140` text | 1 |
+
+No sizes changed: the photo box is still 300 px tall and every button is still 109 × 64.
+
+After rebuilding, Lighthouse was run twice with the same profile settings:
+
+| `speed-budget.json` key | Required | Run 1 | Run 2 | Result |
+|---|---|---|---|---|
+| `performance_score_min` | ≥ 90 | 99 | 100 | Pass |
+| `size_grid_shift_px_max` | ≤ 0 px | 0 px | 0 px | Pass |
+| `size_button_min_px` | ≥ 44 px | 64 px | 64 px | Pass |
+
+| Metric | Run 1 | Run 2 |
+|---|---|---|
+| First contentful paint | 0.8 s | 0.8 s |
+| Largest contentful paint | 1.5 s | 1.5 s |
+| Total blocking time | 100 ms | 40 ms |
+| Layout shift | 0 | 0 |
+| Speed index | 0.8 s | 0.8 s |
+| Time to interactive | 2.0 s | 2.0 s |
+
+The 100 ms of blocking time in run 1 looks like run-to-run noise. Run 2 dropped back to 40 ms, and the attributes add no JavaScript.
+
+Slow 4G trace with the profile's DevTools values (562.5 ms latency, 1474.56 Kbps down, 4× CPU, 375 × 812 at 3×):
+
+| Element that moved the size grid | Grid movement | When |
+|---|---|---|
+| None | 0 px | `[data-testid="size-grid"]` stayed at 452 px from its first recorded frame (1251 ms) to the end of the load. No layout shifts. |
+
+- First paint and largest contentful paint: 1.39 s. The largest element is the `main-photo` image.
+- All five watched elements are now found. The only remaining gap is that the live Vercel page hasn't been checked yet.
 
 ## Prompt and review
 
@@ -82,7 +124,7 @@ Key prompt for the Slow 4G trace:
 
 > yes, run it on the production build with Slow 4G. 150 ms round trip, 1638 Kbps. Also list each elements that moves the size grid, how many px it moves and when it moves.
 
-Checked: the 300 px photo box, the system fonts and the 0 px grid movement. Changed: nothing in the page code, because no fix was needed. Rejected: adding the missing `data-testid` attributes for now.
+Checked: the 300 px photo box, the system fonts and the 0 px grid movement. Changed: nothing in the page code, because no fix was needed. Rejected: adding the missing `data-testid` attributes at that point. They were added later; see "Re-check after adding the test IDs".
 
 Key prompt for the speed budget check:
 
