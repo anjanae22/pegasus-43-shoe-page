@@ -28,7 +28,7 @@ Hand back a working Next.js page with Tailwind CSS that I can run locally and op
   low_stock button shows that text (M 4, M 9, M 9.5, M 11, M 15).
 - Price: shown as `$140` (the request), not `$140.00` (the plan).
 - Sold out (M 3.5, M 10, M 15.5, M 16): stay in place, grey, struck through, `disabled`.
-- Photo: no product photo exists in the folder, so `public/pegasus-43.svg` is a placeholder.
+- Photo: `public/pegasus-43.avif` (the real product photo; replaced the earlier SVG placeholder).
   Swap in a real image at the same path (or change `src` in `app/page.jsx`).
 - Tech copy and reviews: the JSON has no data for them, so they show "coming soon" placeholders.
 

@@ -16,7 +16,7 @@ export default function Page() {
       <div className="relative h-[300px] w-full bg-gray-100">
         <img
           data-testid="main-photo"
-          src="/pegasus-43.svg"
+          src="/pegasus-43.avif"
           alt={`${product_name} in ${colorway}`}
           width={375}
           height={300}

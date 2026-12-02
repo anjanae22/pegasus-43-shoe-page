@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 300" width="375" height="300">
-  <rect width="375" height="300" fill="#f3f4f6"/>
-  <g transform="translate(40 85)">
-    <path d="M10 120 C10 95 40 80 80 72 L150 40 C170 30 190 32 200 48 L215 70 C240 80 270 86 290 100 C300 108 300 122 290 128 L20 136 C12 136 10 128 10 120 Z" fill="#111827"/>
-    <path d="M14 128 L292 120 C294 130 288 140 276 142 L30 148 C18 148 12 140 14 128 Z" fill="#ffffff" stroke="#d1d5db"/>
-    <path d="M70 108 C130 104 200 90 250 104" stroke="#d4ff3a" stroke-width="7" fill="none" stroke-linecap="round"/>
-  </g>
-  <text x="187.5" y="270" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#9ca3af">Photo placeholder</text>
-</svg>
