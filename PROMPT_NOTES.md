@@ -97,3 +97,7 @@ The original page request is the first section of this file. Key prompt for this
 - Live page: https://pegasus-43-shoe-page.vercel.app. The Lighthouse 13.6.0 run used the profile's `lighthouse_settings`. Performance **73** (budget ≥ 90: **fail**), driven by 1,670 ms Total Blocking Time. CLS 0, and all five watched elements were found. Report and config are in `lighthouse/`.
 - Phone screenshot (375 px wide at 3x, M 3.5 / W 5 selected): `screenshots/live-phone-size-selected.png`.
 - Sold-out sizes: the live page's 9 sold-out sizes match the 8 December snapshot exactly: M 4.5, M 6, M 9, M 10, M 11.5, M 14, M 15, M 15.5, M 16. The 7 low-stock "X left" counts match too.
+
+## Pushing to Vercel
+
+> Check the newly imported github repo called pegasus-43-show-page. Deploy to vercel with default settings and add the live link to the repo.
