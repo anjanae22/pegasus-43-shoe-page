@@ -1,4 +1,4 @@
-import sizes from "../nike_pegasus_size_stock.json";
+import sizes from "../Pegasus Size and Stock Snapshot, 8 December 2026.json";
 import SizePicker from "./SizePicker";
 
 // Every row in the JSON carries the same product fields, so read them once.
