@@ -94,10 +94,19 @@ The original page request is the first section of this file. Key prompt for this
 
 > run a mobile lighthouse test on my live vercel.app url, not local host, with slow 4G and 4x CPU throttling. Save hte report in the repo.
 
-- Live page: https://pegasus-43-shoe-page.vercel.app. The Lighthouse 13.6.0 run used the profile's `lighthouse_settings`. Performance **73** (budget ≥ 90: **fail**), driven by 1,670 ms Total Blocking Time. CLS 0, and all five watched elements were found. Report and config are in `lighthouse/`.
+- Live page: https://pegasus-43-shoe-page.vercel.app. The Lighthouse 13.6.0 run used the profile's `lighthouse_settings`. This first run scored Performance 73 with 1,670 ms Total Blocking Time. **That result was wrong: the test machine was running slowly, and the page itself scores 99 to 100** (see "Live Lighthouse re-run" below). CLS 0, and all five watched elements were found. Report and config are in `lighthouse/`.
 - Phone screenshot (375 px wide at 3x, M 3.5 / W 5 selected): `screenshots/live-phone-size-selected.png`.
 - Sold-out sizes: the live page's 9 sold-out sizes match the 8 December snapshot exactly: M 4.5, M 6, M 9, M 10, M 11.5, M 14, M 15, M 15.5, M 16. The 7 low-stock "X left" counts match too.
 
 ## Pushing to Vercel
 
 > Check the newly imported github repo called pegasus-43-show-page. Deploy to vercel with default settings and add the live link to the repo.
+
+## Live Lighthouse re-run (2 December 2026)
+
+> Find what causes the 1,670 ms of blocking time on the live page, fix it, and save a new live Lighthouse report that passes the 90 budget.
+
+- **Cause:** the test run, not the page. The first run and the re-runs loaded the same scripts at the same sizes; only the file names changed between deploys (`3gcngh_3abz2w.js` became `3ieem5qyu85j2.js`). The first run measured a ~30% slower machine (Lighthouse benchmarkIndex 2,208 against about 3,200) and 1,059 ms of script parsing credited to the HTML, against about 220 ms in the re-runs. Simulated throttling multiplies the machine's own main-thread time by 4, so a slow host makes the page look slow. The likeliest reason is that it was the first run right after `npx` downloaded Lighthouse. That can't be confirmed afterwards.
+- **Fix:** no code change was needed.
+- **New report:** `lighthouse/live-mobile-slow4g-2026-12-02-rerun.report.html` (and `.json`), with the same profile settings. Performance **100** (budget ≥ 90: **pass**), Total Blocking Time 30 ms, LCP 1.7 s, CLS 0, Time to Interactive 1.7 s. Three runs before it scored 100, 100 and 99, with 60 to 100 ms of blocking time.
+- The first report is kept in `lighthouse/` as a record.
