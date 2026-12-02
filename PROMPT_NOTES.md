@@ -67,3 +67,33 @@ The launch check still failed at this point because the page had none of the fiv
 > rebuild and run Lighthouse again with the profile settings.
 
 Result: after the five `data-testid` names were added, Lighthouse scored 99 and then 100 on the 375 px screen. All three budget values still pass, the grid still moves 0 px, and all five watched elements are found.
+
+## Dec 8 stock update
+
+> There is a new stock list in the local folder called Pegasus Size and Stock Snapshot, Dec 8. Use this recent stock data to update the coded pegasus detail page. For low stock sizes, keep a small label that says 'X left' where X is the number of units left. For out of stock sizes, grey out and cross out the size button and have a small label under that says out of stock. The other in stock items can have the default size buttons. Once you've made the changes, push to gihub
+
+What was done (commit `758b7c7`, merged to main in PR #2):
+
+- Data file: `app/page.jsx` now reads `Pegasus Size and Stock Snapshot, 8 December 2026.json`
+  in place of `nike_pegasus_size_stock.json`. It still holds the same 26 sizes in `display_order`.
+- Low stock (7 sizes): a small orange label under the button shows `X left`, where X is the
+  size's `stock_quantity`. This replaces the old "Only a few left" note.
+  M 3.5 (1 left), M 4 (2), M 5 (4), M 8.5 (3), M 13 (5), M 13.5 (2), M 14.5 (3).
+- Out of stock (9 sizes): the button stays in place, grey, struck through and `disabled`, with a
+  small grey "Out of stock" label under it.
+  M 4.5, M 6, M 9, M 10, M 11.5, M 14, M 15, M 15.5, M 16.
+- In stock (the other 10 sizes): default size buttons with no label.
+- Layout: each size is now a 64 px button plus a 16 px label line under it. The line is kept for
+  every size, even when it is empty, so the labels never push the other buttons around.
+  Screen readers hear the stock note in the button's name, e.g. "M 8.5 / W 10, 3 left".
+- Pushed to GitHub on the `trace-notes` branch, then merged into `main`.
+
+## Live Vercel check (2 December 2026)
+
+The original page request is the first section of this file. Key prompt for this check:
+
+> run a mobile lighthouse test on my live vercel.app url, not local host, with slow 4G and 4x CPU throttling. Save hte report in the repo.
+
+- Live page: https://pegasus-43-shoe-page.vercel.app. The Lighthouse 13.6.0 run used the profile's `lighthouse_settings`. Performance **73** (budget ≥ 90: **fail**), driven by 1,670 ms Total Blocking Time. CLS 0, and all five watched elements were found. Report and config are in `lighthouse/`.
+- Phone screenshot (375 px wide at 3x, M 3.5 / W 5 selected): `screenshots/live-phone-size-selected.png`.
+- Sold-out sizes: the live page's 9 sold-out sizes match the 8 December snapshot exactly: M 4.5, M 6, M 9, M 10, M 11.5, M 14, M 15, M 15.5, M 16. The 7 low-stock "X left" counts match too.
